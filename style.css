@@ -1,0 +1,186 @@
+:root {
+    --card-back-color: #ff9a9e;
+    /* 玻璃擬態背景色 */
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(88, 156, 244, 0.4);
+    --primary-color: #e3f57f; /* 配對成功的發光色 */
+    --text-color: #444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    
+    /* --- 請確認你的背景圖片路徑 --- */
+    background-image: url('images/ca9cdad3554d3801d44373031e3e8d4a.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 遊戲主容器 */
+.game-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    width: 100%;
+    max-width: 700px;
+}
+
+header {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.info-box {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* 重置按鈕 */
+.restart-btn {
+    background: #8e7cc3;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.restart-btn:hover {
+    transform: translateY(-2px);
+    background: #7a65b8;
+}
+
+/* --- 棋盤設定 (5列 x 4行 = 20張) --- */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    perspective: 1000px; /* 3D 翻轉效果必備 */
+    margin: 0 auto;
+}
+
+/* --- 卡片本體 --- */
+.card {
+    background-color: transparent;
+    aspect-ratio: 1; /* 強制正方形 */
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* 翻開狀態 */
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+/* --- 🌟 重點修改：配對成功的樣式 🌟 --- */
+.card.matched {
+    transform: rotateY(180deg); /* 保持翻開 */
+    cursor: default;            /* 不能再點 */
+    
+    /* 讓圖片保持全彩且清晰 */
+    opacity: 1;
+    filter: none;
+    
+    /* 加一點發光特效慶祝 */
+    box-shadow: 0 0 15px var(--primary-color);
+    border: 2px solid var(--primary-color);
+    animation: pop 0.4s ease-in-out; /* 答對時跳一下 */
+}
+
+/* 卡片正反面通用設定 */
+.card-front, .card-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden; /* 隱藏背面 */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    overflow: hidden; /* 確保圖片圓角 */
+    background: white;
+}
+
+/* --- 卡背 (蓋著的時候) --- */
+.card-back {
+    /* 這裡設定粉紅色漸層，你也可以換成圖案 */
+    background: linear-gradient(45deg, #e0f122 0%, #e13e10 99%);
+}
+
+/* --- 卡面 (翻開的時候) --- */
+.card-front {
+    transform: rotateY(180deg);
+}
+
+/* 自選圖片設定 */
+.card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 重要：圖片填滿格子，不會變形 */
+    display: block;
+}
+
+/* 答對時的小動畫 */
+@keyframes pop {
+    0% { transform: rotateY(180deg) scale(1); }
+    50% { transform: rotateY(180deg) scale(1.1); }
+    100% { transform: rotateY(180deg) scale(1); }
+}
+
+/* --- 手機版適配 --- */
+@media (max-width: 600px) {
+    .game-board {
+        grid-template-columns: repeat(4, 1fr); /* 手機改 4 列，變成 4x5 */
+        gap: 8px;
+    }
+    .game-container {
+        padding: 15px;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+}
